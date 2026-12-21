@@ -1,0 +1,5 @@
+# Herramientas del puzzle seed-phrase.com (video BIP-39 English Wordlist, paehCmD14dI)
+qrcode>=7.4
+numpy>=1.24
+opencv-python-headless>=4.8
+zxing-cpp>=2.1
