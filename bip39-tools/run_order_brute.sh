@@ -1,11 +1,18 @@
 #!/bin/bash
 # run_order_brute.sh — full 8! x 6^8 ordering sweep for the 24 polynomial words.
+# Phase 0: fetch wordlist if absent
 # Phase 1: C checksum sweep (~20-30 min on 64 threads, ~12.7 GB survivors on disk)
 # Phase 2: BIP84 derivation on survivors (~2 h on 64 workers)
 # Any hit prints *** HIT *** and is saved to ORDER_HITS.txt. Exit 2 on hit.
 set -e
 cd /workspace
 mkdir -p surv
+
+if [ ! -f english.txt ] || [ $(wc -l < english.txt) -ne 2048 ]; then
+  echo "[0/3] fetching BIP39 english wordlist..."
+  curl -fsSLO https://raw.githubusercontent.com/bitcoin/bips/master/bip-0039/english.txt
+fi
+wc -l english.txt
 
 echo "[1/3] compiling order_brute..."
 gcc -O3 -march=native -fopenmp -o order_brute order_brute.c
